@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123b2d">
+  <title>Admin Dashboard | Yayasan Islam An-Nur Cilawu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <a class="admin-brand" href="index.html"><span class="admin-logo">AN</span><span><strong>AN-NUR</strong><small>ADMINISTRATION</small></span></a>
+      <p class="admin-eyebrow">YAYASAN ISLAM AN-NUR CILAWU</p>
+      <h1>Selamat datang<br><em>kembali.</em></h1>
+      <p class="login-desc">Masuk ke panel pengelolaan website yayasan.</p>
+      <form id="login-form">
+        <label for="admin-password">Kata sandi administrator</label>
+        <input id="admin-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+        <p class="login-error" id="login-error" role="alert"></p>
+        <button class="admin-btn primary full" type="submit">Masuk ke Dashboard <span>↗</span></button>
+      </form>
+      <div class="login-hint"><strong>Mode demo:</strong> kata sandi awal <code>annur2026</code>. Ubah nilai <code>DEMO_PASSWORD</code> di <code>assets/js/admin.js</code>.</div>
+      <a class="back-site" href="index.html">← Kembali ke website</a>
+    </div>
+    <div class="login-aside"><div class="aside-pattern">AN</div><div><span class="admin-eyebrow">PANEL PENGELOLAAN</span><h2>Menjaga amanah,<br><em>mengelola kebaikan.</em></h2><p>Kelola konten dan informasi Yayasan Islam An-Nur Cilawu dalam satu tempat.</p></div><small>© <span id="login-year"></span> Yayasan Islam An-Nur Cilawu</small></div>
+  </section>
+
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="admin-brand sidebar-brand" href="admin.html"><span class="admin-logo">AN</span><span><strong>AN-NUR</strong><small>ADMIN PANEL</small></span></a>
+      <div class="sidebar-label">MENU UTAMA</div>
+      <nav class="admin-nav" aria-label="Menu dashboard">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Ringkasan</button>
+        <button class="nav-item" data-view="programs"><span>▤</span> Program</button>
+        <button class="nav-item" data-view="news"><span>▧</span> Berita & Artikel</button>
+        <button class="nav-item" data-view="gallery"><span>▣</span> Galeri</button>
+        <button class="nav-item" data-view="messages"><span>✉</span> Pesan Masuk <b class="nav-count" id="message-count">0</b></button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Pengaturan</button>
+        <button class="nav-item" data-view="backup"><span>⇅</span> Backup Data</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="admin-user"><span class="user-avatar">A</span><span><strong>Administrator</strong><small>Pengelola website</small></span></div><button class="logout-btn" id="logout-btn">Keluar dari panel ↗</button></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle" aria-label="Buka menu">☰</button><div><span class="breadcrumb">AN-NUR /</span> <strong id="current-section">Ringkasan</strong></div></div>
+        <div class="topbar-actions"><a href="index.html" target="_blank" rel="noopener">Lihat Website ↗</a><span class="top-avatar">A</span></div>
+      </header>
+
+      <div class="admin-content">
+        <section class="view active" id="view-overview">
+          <div class="page-heading"><div><p class="admin-eyebrow">PUSAT KENDALI</p><h1>Selamat datang, <em>Admin.</em></h1><p>Berikut ringkasan pengelolaan website Yayasan Islam An-Nur Cilawu.</p></div><span class="today-chip" id="today-label"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon green">▤</span><div><small>Total Program</small><strong id="stat-programs">0</strong><span>Konten program tersimpan</span></div></article>
+            <article class="stat-card"><span class="stat-icon gold">▧</span><div><small>Berita & Artikel</small><strong id="stat-news">0</strong><span>Konten publikasi tersimpan</span></div></article>
+            <article class="stat-card"><span class="stat-icon blue">▣</span><div><small>Foto Galeri</small><strong id="stat-gallery">0</strong><span>Item dokumentasi</span></div></article>
+            <article class="stat-card"><span class="stat-icon rose">✉</span><div><small>Pesan Masuk</small><strong id="stat-messages">0</strong><span id="message-stat-note">Pesan dari formulir kontak</span></div></article>
+          </div>
+          <div class="overview-grid">
+            <div class="panel">
+              <div class="panel-heading"><div><p class="admin-eyebrow">KONTEN WEBSITE</p><h2>Aktivitas pengelolaan</h2></div></div>
+              <div class="quick-actions">
+                <button data-action="add-program"><span class="quick-icon">＋</span><span><strong>Tambah program</strong><small>Buat program pendidikan baru</small></span><b>→</b></button>
+                <button data-action="add-news"><span class="quick-icon">＋</span><span><strong>Tulis berita</strong><small>Publikasikan kabar terbaru</small></span><b>→</b></button>
+                <button data-action="settings"><span class="quick-icon">⚙</span><span><strong>Perbarui profil yayasan</strong><small>Ubah informasi dan kontak</small></span><b>→</b></button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-heading"><div><p class="admin-eyebrow">PENGINGAT</p><h2>Sebelum website tayang</h2></div></div>
+              <ul class="reminder-list"><li><span>01</span> Pastikan alamat dan kontak resmi sudah benar</li><li><span>02</span> Ganti foto contoh dengan dokumentasi yayasan</li><li><span>03</span> Periksa isi berita dan program sebelum publikasi</li><li><span>04</span> Backup data secara berkala</li></ul>
+            </div>
+          </div>
+          <div class="panel recent-panel"><div class="panel-heading"><div><p class="admin-eyebrow">PUBLIKASI TERBARU</p><h2>Berita terbaru</h2></div><button class="text-action" data-view="news">Kelola berita →</button></div><div id="recent-news" class="recent-list"></div></div>
+          <p class="storage-note">Data disimpan di browser/perangkat ini melalui LocalStorage. Perubahan tidak otomatis tersinkron ke perangkat lain atau server publik.</p>
+        </section>
+
+        <section class="view" id="view-programs">
+          <div class="page-heading"><div><p class="admin-eyebrow">KONTEN WEBSITE</p><h1>Kelola <em>Program.</em></h1><p>Tambah, perbarui, dan hapus informasi program yayasan.</p></div><button class="admin-btn primary" data-action="add-program">＋ Tambah Program</button></div>
+          <div class="panel"><div class="table-toolbar"><div><strong>Daftar program</strong><small id="program-total">0 data</small></div><input class="table-search" id="program-search" type="search" placeholder="Cari program..."></div><div class="table-wrap"><table><thead><tr><th>PROGRAM</th><th>KATEGORI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="program-table"></tbody></table></div><div class="empty-table" id="program-empty" hidden>Belum ada program. Tambahkan program pertama Anda.</div></div>
+        </section>
+
+        <section class="view" id="view-news">
+          <div class="page-heading"><div><p class="admin-eyebrow">PUBLIKASI & INFORMASI</p><h1>Berita & <em>Artikel.</em></h1><p>Kelola artikel, pengumuman, dan kabar kegiatan yayasan.</p></div><button class="admin-btn primary" data-action="add-news">＋ Tulis Berita</button></div>
+          <div class="panel"><div class="table-toolbar"><div><strong>Daftar publikasi</strong><small id="news-total">0 data</small></div><input class="table-search" id="news-search" type="search" placeholder="Cari judul berita..."></div><div class="table-wrap"><table><thead><tr><th>JUDUL ARTIKEL</th><th>KATEGORI</th><th>TANGGAL</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="news-table"></tbody></table></div><div class="empty-table" id="news-empty" hidden>Belum ada artikel. Mulai tulis berita pertama.</div></div>
+        </section>
+
+        <section class="view" id="view-gallery">
+          <div class="page-heading"><div><p class="admin-eyebrow">DOKUMENTASI KEGIATAN</p><h1>Kelola <em>Galeri.</em></h1><p>Tambahkan foto kegiatan melalui URL gambar yang dapat diakses publik.</p></div><button class="admin-btn primary" data-action="add-gallery">＋ Tambah Foto</button></div>
+          <div class="gallery-admin-grid" id="gallery-admin-grid"></div>
+          <div class="empty-table" id="gallery-empty" hidden>Belum ada foto galeri. Tambahkan URL foto untuk memulai.</div>
+          <p class="storage-note">Gunakan URL gambar HTTPS. Untuk unggah file langsung dan penyimpanan permanen diperlukan backend atau layanan penyimpanan media.</p>
+        </section>
+
+        <section class="view" id="view-messages">
+          <div class="page-heading"><div><p class="admin-eyebrow">KOMUNIKASI</p><h1>Pesan <em>Masuk.</em></h1><p>Pesan yang dikirim melalui formulir kontak website ini.</p></div></div>
+          <div class="panel"><div class="table-toolbar"><div><strong>Kotak masuk</strong><small id="message-total">0 pesan</small></div></div><div id="messages-list" class="messages-list"></div><div class="empty-table" id="messages-empty" hidden>Belum ada pesan masuk.</div></div>
+          <p class="storage-note">Pesan disimpan hanya di browser yang menerima pengiriman. Untuk inbox terpusat lintas perangkat, hubungkan formulir ke backend.</p>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><p class="admin-eyebrow">IDENTITAS & INFORMASI</p><h1>Pengaturan <em>Yayasan.</em></h1><p>Perbarui informasi dasar yang ditampilkan pada website.</p></div></div>
+          <form class="panel settings-form" id="settings-form">
+            <div class="settings-section"><p class="admin-eyebrow">IDENTITAS YAYASAN</p><div class="form-grid"><label>Nama yayasan<input name="name" required></label><label>Slogan<input name="tagline"></label><label class="span-2">Deskripsi singkat<textarea name="description" rows="3"></textarea></label></div></div>
+            <div class="settings-section"><p class="admin-eyebrow">INFORMASI KONTAK</p><div class="form-grid"><label>Email resmi<input name="email" type="email" placeholder="info@contoh.or.id"></label><label>Nomor telepon / WhatsApp<input name="phone" type="text"></label><label class="span-2">Alamat lengkap<textarea name="address" rows="2"></textarea></label></div></div>
+            <div class="settings-actions"><span class="settings-feedback" id="settings-feedback" role="status"></span><button class="admin-btn primary" type="submit">Simpan Pengaturan</button></div>
+          </form>
+        </section>
+
+        <section class="view" id="view-backup">
+          <div class="page-heading"><div><p class="admin-eyebrow">KEAMANAN DATA</p><h1>Backup & <em>Restore.</em></h1><p>Unduh salinan data atau pulihkan data dari file backup JSON.</p></div></div>
+          <div class="backup-grid"><article class="panel backup-card"><span class="backup-icon">⇩</span><h2>Backup data</h2><p>Unduh seluruh data program, berita, galeri, pesan, dan pengaturan dalam format JSON.</p><button class="admin-btn primary" id="export-data">Download Backup</button></article><article class="panel backup-card"><span class="backup-icon">⇧</span><h2>Restore data</h2><p>Impor file backup JSON untuk mengganti data yang tersimpan di browser ini.</p><label class="admin-btn secondary file-label">Pilih File Backup<input type="file" id="import-data" accept=".json,application/json" hidden></label></article></div>
+          <div class="danger-zone"><div><strong>Reset seluruh data lokal</strong><p>Menghapus data CMS yang tersimpan di browser ini dan mengembalikan konten contoh awal.</p></div><button class="admin-btn danger" id="reset-data">Reset Data</button></div>
+          <p class="storage-note">Backup secara berkala. Menghapus cache/browser data dapat menghapus data CMS yang belum di-backup.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="admin-eyebrow" id="modal-kicker">FORM KONTEN</p><h2 id="modal-title">Tambah konten</h2></div><button class="modal-close" id="modal-close" aria-label="Tutup">×</button></div>
+      <form id="content-form"><div id="modal-fields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="admin-btn secondary" id="modal-cancel">Batal</button><button type="submit" class="admin-btn primary">Simpan</button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
